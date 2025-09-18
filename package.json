@@ -1,0 +1,14 @@
+{
+  "name": "node_class_test",
+  "version": "1.0.0",
+  "description": "This is a node class",
+  "main": "index.js",
+  "scripts": {
+    "dev" : "nodemon index.js"
+  },
+  "author": "Damilare",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
