@@ -1,14 +1,18 @@
 const express = require("express")
 const app = express()
+const connectToDb = require("./config/connectToDb")
 
-// routes
+const dotenv = require("dotenv")
+dotenv.config()
+
 const productRouter = require("./routers/productRouter")
 const userRouter = require("./routers/userRouter")
 const authRouter = require("./routers/authRouter")
 
-
-app.listen(4000, () => {
-    console.log('Server running on port 4000')
+const PORT = process.env.PORT
+connectToDb()
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`)
 })
 
 app.use(express.json()) // allow json data
@@ -17,9 +21,13 @@ app.get("/", (req, res) => {
     res.send("Welcome to Node class Api")
 })
 
+
 app.use("/api/products", productRouter)
 app.use("/api/users", userRouter)
 app.use("/api/auth", authRouter)
+
+// MONGOOSE
+// initializeApp(fireConfig)
 
 // app.post("/products", (req, res) => {
 //     // console.log(req.body)
@@ -43,6 +51,8 @@ app.use("/api/auth", authRouter)
 //     })
 // })
 
+// hICuUcZEPH9dTtVN
+// mongodb+srv://peterbabsdev_db_user:hICuUcZEPH9dTtVN@cluster0.ymkstsa.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
 
 
 // body

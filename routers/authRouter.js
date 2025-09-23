@@ -1,12 +1,8 @@
 const express = require("express")
+const { signup, login } = require("../controllers/authControllers")
 const authRouter = express.Router()
 
-authRouter.post("/signup", (req, res) => {
-    const { name } = req.body
-    res.status(201).json({
-        success: true,
-        messgae: `Welcome onboard ${name}.`
-    })
-})
+authRouter.post("/signup", signup)
+authRouter.post("/login", login)
 
 module.exports = authRouter

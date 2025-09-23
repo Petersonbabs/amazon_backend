@@ -1,15 +1,8 @@
 const express = require("express")
+const { getAllProducts, getSingleProduct } = require("../controllers/productControllers")
 const productRouter = express.Router()
 
-productRouter.get("/", (req, res) => {
-    res.send("Fetching all products...")
-})
-
-productRouter.post("/", (req, res) => {
-    res.status(201).json({
-        success: true,
-        message: "Product added successfully."
-    })
-})
+productRouter.get("/", getAllProducts)
+productRouter.get("/:id", getSingleProduct)
 
 module.exports = productRouter
