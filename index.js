@@ -27,7 +27,7 @@ app.use("/api/users", userRouter)
 app.use("/api/auth", authRouter)
 
 // MONGOOSE
-// initializeApp(fireConfig)
+// MIDDLEWARE is a function that is invoked before the final request handler or the next middleware
 
 // app.post("/products", (req, res) => {
 //     // console.log(req.body)
