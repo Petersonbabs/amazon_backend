@@ -1,4 +1,7 @@
 const userModel = require("../models/userModel")
+const bcrypt = require("bcryptjs")
+const generateString = require("../utils/randomStrings")
+
 
 // create
 // find
@@ -8,8 +11,16 @@ const userModel = require("../models/userModel")
 // findByIdAndDelete
 
 const signup = async (req, res) => {
+    const { password } = req.body
     try {
-        const user = await userModel.create(req.body)
+        // hash the password
+        const salt = await bcrypt.genSalt(10)
+        const hasedPassword = await bcrypt.hash(password, salt)
+        // generate token
+        const verificationToken = generateString(8)
+        // generat exptime
+        const verificationExp = Date.now() + 1000 * 60 * 20
+        const user = await userModel.create({ ...req.body, password: hasedPassword, verificationToken, verificationExp })
         if (!user) {
             return res.status(400).json({
                 success: false,
@@ -17,9 +28,12 @@ const signup = async (req, res) => {
             })
         }
 
+        // send verification email
+
         res.status(201).json({
             success: true,
-            message: "Signup successful"
+            message: "Signup successful",
+            user
         })
 
     } catch (error) {

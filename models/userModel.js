@@ -28,9 +28,33 @@ const userSchema = new mongoose.Schema({
     isVerified: {
         type: Boolean,
         default: false
+    },
+    isSubscribed: {
+        type: Boolean,
+        default: false
+    },
+    plan: {
+        type: String,
+        enum: ["free", "basic", "pro", "pro-plus"],
+        default: "free"
+    },
+    verificationToken: {
+        type: String,
+        default: null
+    },
+    verificationExp: {
+        type: Date, // 10-9-2025-09-53
+        default: null
     }
 
 })
+
+
+// create the following middlewares
+// isSubscribed => verify if a user is an active subscriber
+// isBasicPlan
+// isProPlan
+// isProPlusPlan
 
 const userModel = mongoose.model("users", userSchema)
 module.exports = userModel
