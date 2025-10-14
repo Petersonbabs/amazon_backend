@@ -1,4 +1,5 @@
 const express = require("express")
+const cors = require("cors")
 const app = express()
 const connectToDb = require("./config/connectToDb")
 
@@ -16,6 +17,11 @@ app.listen(PORT, () => {
 })
 
 app.use(express.json()) // allow json data
+app.use(cors({
+    methods: ["GET", "POST"],
+    origin: ["https://temu.com", "http:/localhost:5173"]
+}))
+
 
 app.get("/", (req, res) => {
     res.send("Welcome to Node class Api")

@@ -10,6 +10,8 @@ const generateString = require("../utils/randomStrings")
 // findByIdAndUpdate
 // findByIdAndDelete
 
+// cors
+
 const signup = async (req, res) => {
     const { password } = req.body
     try {
