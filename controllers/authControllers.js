@@ -1,6 +1,7 @@
 const userModel = require("../models/userModel")
 const bcrypt = require("bcryptjs")
 const generateString = require("../utils/randomStrings")
+const sendWelcomeEmail = require("../mailtemplates/welcomeEmail")
 
 
 // create
@@ -13,7 +14,7 @@ const generateString = require("../utils/randomStrings")
 // cors
 
 const signup = async (req, res) => {
-    const { password } = req.body
+    const { password, name, email } = req.body
     try {
         // hash the password
         const salt = await bcrypt.genSalt(10)
@@ -31,6 +32,9 @@ const signup = async (req, res) => {
         }
 
         // send verification email
+
+        // send welcome email
+        sendWelcomeEmail(name, user.email)
 
         res.status(201).json({
             success: true,

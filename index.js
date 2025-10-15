@@ -1,22 +1,26 @@
 const express = require("express")
 const cors = require("cors")
 const app = express()
-const connectToDb = require("./config/connectToDb")
+require("./config/connectToDb")
+require("./config/nodemailer")
+
 
 const dotenv = require("dotenv")
 dotenv.config()
 
 const productRouter = require("./routers/productRouter")
 const userRouter = require("./routers/userRouter")
+const sendWelcomeEmail = require("./mailtemplates/welcomeEmail")
 const authRouter = require("./routers/authRouter")
 
 const PORT = process.env.PORT
-connectToDb()
+// connectToDb()
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)
 })
 
 app.use(express.json()) // allow json data
+
 app.use(cors({
     methods: ["GET", "POST"],
     origin: ["https://temu.com", "http:/localhost:5173"]
