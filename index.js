@@ -12,6 +12,7 @@ const productRouter = require("./routers/productRouter")
 const userRouter = require("./routers/userRouter")
 const sendWelcomeEmail = require("./mailtemplates/welcomeEmail")
 const authRouter = require("./routers/authRouter")
+// sendWelcomeEmail("Darely", "peter.babs.dev@gmail.com")
 
 const PORT = process.env.PORT
 // connectToDb()
@@ -21,10 +22,7 @@ app.listen(PORT, () => {
 
 app.use(express.json()) // allow json data
 
-app.use(cors({
-    methods: ["GET", "POST"],
-    origin: ["https://temu.com", "http:/localhost:5173"]
-}))
+app.use(cors())
 
 
 app.get("/", (req, res) => {

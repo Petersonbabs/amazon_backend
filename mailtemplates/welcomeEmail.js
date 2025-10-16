@@ -19,8 +19,9 @@ const sendWelcomeEmail = (name, email) => {
         if (err) {
             console.log(err)
         } else {
-            // consoole.log(info.)
             console.log(`Email sent to ${email}`)
+            // consoole.log(info.accepted)
+            // consoole.log(info.messageId)
         }
     })
 }
