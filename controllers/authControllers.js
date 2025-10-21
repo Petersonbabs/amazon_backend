@@ -3,26 +3,8 @@ const bcrypt = require("bcryptjs")
 const generateString = require("../utils/randomStrings")
 const sendWelcomeEmail = require("../mailtemplates/welcomeEmail")
 const sendVerificationEmail = require("../mailtemplates/sendVerificationEmail")
-
-
-// create
-// find
-// findById
-// findOne
-// findByIdAndUpdate
-// findByIdAndDelete
-
-// cors
-
-// SEP-16
-// 1. created a sendVerificationEmail Template & used it in signup controller
-// 2. created the verifyUser controller
-// 3. used the verifyUser controller in /auth/verify/:token route
-
-// FRONTEND
-// 1. create a verifyAccount component
-// 2. retrieved the token from the route
-// 3. sent it to /auth/verify/{token}
+const jwt = require("jsonwebtoken")
+const blacklistedTokenModel = require("../models/blackListedToken")
 
 
 const signup = async (req, res) => {
@@ -60,11 +42,52 @@ const signup = async (req, res) => {
     }
 }
 
-const login = (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Login successful"
-    })
+const login = async (req, res) => {
+    const { email, password } = req.body
+    try {
+        // find the user witht the email
+        const user = await userModel.findOne({ email }).select("+password")
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Email or password is incorrect"
+            })
+        }
+
+        // check if password is correct
+        const isCorrectPassword = await bcrypt.compare(password, user.password)
+        if (!isCorrectPassword) {
+            return res.status(404).json({
+                success: false,
+                message: "Email or password is incorrect"
+            })
+        }
+        // generate access token
+        const token = jwt.sign({ email, id: user._id }, process.env.jwt_secret, {
+            expiresIn: process.env.jwt_exp
+        })
+
+        res.status(200).json({
+            success: true,
+            token
+        })
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+const logout = async (req, res) => {
+    const token = req.headers.authorization.split(" ")[1]
+    try {
+        await blacklistedTokenModel.create({ token })
+        res.status(200).json({
+            success: true,
+            message: "logout successfully!"
+        })
+    } catch (error) {
+        console.log(error)
+
+    }
 }
 
 const verificationUser = async (req, res) => {
@@ -107,5 +130,6 @@ const verificationUser = async (req, res) => {
 module.exports = {
     signup,
     login,
+    logout,
     verificationUser
 }

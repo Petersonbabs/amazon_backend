@@ -8,6 +8,8 @@ require("./config/nodemailer")
 const dotenv = require("dotenv")
 dotenv.config()
 
+
+
 const productRouter = require("./routers/productRouter")
 const userRouter = require("./routers/userRouter")
 const sendWelcomeEmail = require("./mailtemplates/welcomeEmail")

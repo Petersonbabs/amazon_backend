@@ -8,6 +8,7 @@ const getAllProducts = (req, res) => {
 }
 
 const getSingleProduct = (req, res) => {
+    console.log(req.user)
     res.status(200).json({
         success: true,
         message: "Single product fetched!"
