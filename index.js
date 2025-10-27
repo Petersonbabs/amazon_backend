@@ -11,6 +11,7 @@ dotenv.config()
 
 
 const productRouter = require("./routers/productRouter")
+const cartRouter = require("./routers/cartRouter")
 const userRouter = require("./routers/userRouter")
 const sendWelcomeEmail = require("./mailtemplates/welcomeEmail")
 const authRouter = require("./routers/authRouter")
@@ -26,6 +27,7 @@ app.use(express.json()) // allow json data
 
 app.use(cors())
 
+// MVC R => Model, View, Controller, Router
 
 app.get("/", (req, res) => {
     res.send("Welcome to Node class Api")
@@ -35,6 +37,7 @@ app.get("/", (req, res) => {
 app.use("/api/products", productRouter)
 app.use("/api/users", userRouter)
 app.use("/api/auth", authRouter)
+app.use("/api/cart", cartRouter)
 
 // MONGOOSE
 // MIDDLEWARE is a function that is invoked before the final request handler or the next middleware
