@@ -14,6 +14,9 @@ const cartSchema = new mongoose.Schema({
     quantity: {
         type: Number
     },
+    productPrice: {
+        type: Number
+    },
     amount: {
         type: Number
     },
@@ -21,6 +24,11 @@ const cartSchema = new mongoose.Schema({
         type: String
     }
 })
+
+// -------   Nike Shoe
+// |     |   fashion                                 ${cart.amount}
+// -------    {cart.quantity} * {cart.productPrice}
+// 
 
 
 const cartModel = mongoose.model("cart", cartSchema)
