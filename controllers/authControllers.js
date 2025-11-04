@@ -7,7 +7,7 @@ const jwt = require("jsonwebtoken")
 const blacklistedTokenModel = require("../models/blackListedToken")
 
 
-const signup = async (req, res) => {
+const signup = async (req, res, next) => {
     const { password, name, email } = req.body
     try {
         // hash the password
@@ -23,6 +23,7 @@ const signup = async (req, res) => {
                 success: false,
                 message: "Signup unsuccessful"
             })
+
         }
 
         // send verification email
@@ -38,7 +39,8 @@ const signup = async (req, res) => {
         })
 
     } catch (error) {
-        console.log(error)
+        // console.log(error)
+        next(error)
     }
 }
 

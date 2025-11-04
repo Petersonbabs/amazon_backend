@@ -15,6 +15,7 @@ const cartRouter = require("./routers/cartRouter")
 const userRouter = require("./routers/userRouter")
 const sendWelcomeEmail = require("./mailtemplates/welcomeEmail")
 const authRouter = require("./routers/authRouter")
+const errorHandler = require("./middlewares/errorHandler")
 // sendWelcomeEmail("Darely", "peter.babs.dev@gmail.com")
 
 const PORT = process.env.PORT
@@ -39,48 +40,23 @@ app.use("/api/users", userRouter)
 app.use("/api/auth", authRouter)
 app.use("/api/cart", cartRouter)
 
-// MONGOOSE
-// MIDDLEWARE is a function that is invoked before the final request handler or the next middleware
+app.use("/{*any}", errorHandler)
 
-// app.post("/products", (req, res) => {
-//     // console.log(req.body)
-//     // console.log(req.originalUrl)
-//     // console.log(req.query)
-
-//     res.status(201).json({
-//         success: true,
-//         message: `${req.body.name} has been added successfully!`
-//     })
-// })
-// // products/{id}
-// app.get("/products/:productId", (req, res) => {
-//     // const { roductId } = req.params
-//     // console.log(req.params);
-//     // console.log(req.headers)
-
-//     res.status(200).json({
-//         success: true,
-//         message: `Single product fetched!`
-//     })
-// })
-
-// hICuUcZEPH9dTtVN
-// mongodb+srv://peterbabsdev_db_user:hICuUcZEPH9dTtVN@cluster0.ymkstsa.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+app.all("/{*any}", (req, res) => {
+    res.status(404).json({
+        success: false,
+        message: `${req.method} ${req.originalUrl} is not an endpoint on this server`
+    })
+})
 
 
-// body
-// originalUrl
-// query
-// params
-// headers
 
-// MVC R => Model, View, Controller, Router
 
-// baseUrl: http://localhost:4000/
-// endpoint
 
-// app.get('/route', requestHandler) requestHandler => request object, response object
-// app.post("route", requestHandler)
-// app.put("route", requestHandler)
-// app.delete("route", requestHandler)
-// app.patch("route", requestHandler)
+// 1. find something unique about the error: code
+
+
+// 1. 404 endpoint
+// 2. duplicate error: email already exist
+// 3. Validation Error: email is required
+// 4. CastError : id is invalid
