@@ -24,6 +24,10 @@ app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)
 })
 
+// BACKEND
+// 1. MIDDLEWARE-CHAIN
+// 2. CLOUDINARY + MULTER
+
 app.use(express.json()) // allow json data
 
 app.use(cors())
@@ -49,7 +53,11 @@ app.all("/{*any}", (req, res) => {
     })
 })
 
-
+// WEB SOCKET => Chat app, gaming app, 
+// START A PROJECT => 
+    // 1. Generate a book with Ai
+    // 2. List it for sale
+    // 3. Purchase the book
 
 
 

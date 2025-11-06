@@ -44,7 +44,7 @@ const isLoggedIn = async (req, res, next) => {
         req.user = user
         next()
     } catch (error) {
-        console.log(error)
+        // console.log(error)
         if (error.message === "jwt malformed") {
             return res.status(400).json({ success: false, message: "Token is invalid" })
         } else if (error.message === "jwt expired") {
